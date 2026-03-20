@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>NEXORA</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: #0f172a;
+      color: white;
+    }
+
+    header {
+      background: black;
+      padding: 15px;
+      text-align: center;
+      color: gold;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .container {
+      padding: 15px;
+    }
+
+    .card {
+      background: #1e293b;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 10px;
+    }
+
+    button {
+      background: gold;
+      border: none;
+      padding: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: none;
+    }
+
+    .strike {
+      text-decoration: line-through;
+      color: #aaa;
+    }
+
+    .highlight {
+      color: gold;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>NEXORA</header>
+
+<div class="container">
+
+  <!-- SEARCH -->
+  <input placeholder="Search product...">
+
+  <!-- PRODUCTS -->
+  <div class="card">
+    <h3>Detergent 1L</h3>
+    <p>₹150</p>
+    <button onclick="addToCart('Detergent 1L',150)">Add to Cart</button>
+  </div>
+
+  <div class="card">
+    <h3>Detergent 2L</h3>
+    <p>₹280</p>
+    <button onclick="addToCart('Detergent 2L',280)">Add to Cart</button>
+  </div>
+
+  <!-- CART -->
+  <div class="card">
+    <h2>Cart</h2>
+    <p id="cartCount">Items: 0</p>
+    <button onclick="showSummary()">View Summary</button>
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="card" id="summary" style="display:none;">
+    <h2>Order Summary</h2>
+
+    <p>Product Total: ₹<span id="productTotal">0</span></p>
+
+    <p>
+      Delivery:
+      <select onchange="updateDelivery(this.value)">
+        <option value="0">Direct Delivery (Free)</option>
+        <option value="50">Self Delivery ₹50</option>
+        <option value="80">Partner Delivery ₹80</option>
+      </select>
+    </p>
+
+    <p>
+      Refill Option:
+      <select onchange="updateRefill(this.value)">
+        <option value="0">No Refill</option>
+        <option value="249">Fill Refill</option>
+      </select>
+    </p>
+
+    <p>
+      Refill Price:
+      <span class="strike">₹299</span>
+      <span class="highlight" id="refillPrice">₹0</span>
+    </p>
+
+    <h3>Total: ₹<span id="total">0</span></h3>
+
+    <button onclick="payNow()">Pay Now</button>
+  </div>
+
+</div>
+
+<script>
+  let cart = [];
+  let delivery = 0;
+  let refill = 0;
+
+  function addToCart(name, price) {
+    cart.push({name, price});
+    document.getElementById("cartCount").innerText = "Items: " + cart.length;
+  }
+
+  function showSummary() {
+    document.getElementById("summary").style.display = "block";
+
+    let total = cart.reduce((sum, item) => sum + item.price, 0);
+    document.getElementById("productTotal").innerText = total;
+
+    updateTotal();
+  }
+
+  function updateDelivery(value) {
+    delivery = parseInt(value);
+    updateTotal();
+  }
+
+  function updateRefill(value) {
+    refill = parseInt(value);
+    document.getElementById("refillPrice").innerText = "₹" + refill;
+    updateTotal();
+  }
+
+  function updateTotal() {
+    let productTotal = cart.reduce((sum, item) => sum + item.price, 0);
+    let total = productTotal + delivery + refill;
+    document.getElementById("total").innerText = total;
+  }
+
+  function payNow() {
+    alert("Payment Successful 🎉");
+  }
+</script>
+
+</body>
+</html>
